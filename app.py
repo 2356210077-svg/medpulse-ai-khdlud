@@ -527,7 +527,10 @@ def load_and_train_system():
             return 0
         else:
             return 1
-
+    df['rating'] = pd.to_numeric(df['rating'], errors='coerce')
+    df = df.dropna(subset=['rating'])
+    df_sampled['rating'] = pd.to_numeric(df_sampled['rating'], errors='coerce')
+    df_sampled = df_sampled.dropna(subset=['rating'])
     df_sampled['sentiment'] = df_sampled['rating'].apply(get_sentiment)
     df_sampled['clean_review'] = df_sampled['review'].apply(clean_text)
 
